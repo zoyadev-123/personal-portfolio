@@ -1,0 +1,553 @@
+/* ==========================================
+   1. VARIABLES: change the site colors here
+   ========================================== */
+:root {
+  --ink: #101b3b;
+  --muted: #4c5878;
+  --cobalt: #1c3fa8;
+  --cobalt-dark: #142f80;
+  --turquoise: #1fa9ad;
+  --glaze: #f8fafd;
+  --tint: #e9f0f8;
+  --white: #ffffff;
+  --line: #c9d5e6;
+
+  --heading-font: "Bricolage Grotesque", "Segoe UI", sans-serif;
+  --body-font: "Figtree", "Segoe UI", sans-serif;
+
+  --header-height: 72px;
+}
+
+/* ==========================================
+   2. BASE STYLES
+   ========================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Stops the sticky header from covering section titles */
+  scroll-padding-top: var(--header-height);
+}
+
+body {
+  background: var(--glaze);
+  color: var(--ink);
+  font-family: var(--body-font);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--heading-font);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(3rem, 8vw, 5.75rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+h2 {
+  font-size: clamp(1.9rem, 4vw, 2.75rem);
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  font-size: 1.35rem;
+}
+
+a {
+  color: var(--cobalt);
+}
+
+ul {
+  list-style: none;
+}
+
+/* Visible outline for keyboard users */
+:focus-visible {
+  outline: 3px solid var(--turquoise);
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   3. REUSABLE CLASSES
+   ========================================== */
+.container {
+  width: min(100% - 40px, 1120px);
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: clamp(64px, 10vw, 112px);
+}
+
+.section-tint {
+  background: var(--tint);
+}
+
+.section-heading {
+  margin-bottom: 40px;
+}
+
+.section-heading p {
+  margin-top: 10px;
+  color: var(--muted);
+}
+
+/* Title on the left, content on the right */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 40px;
+}
+
+.button {
+  display: inline-block;
+  padding: 13px 26px;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  font: 600 1rem var(--body-font);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button-primary {
+  background: var(--cobalt);
+  color: var(--white);
+}
+
+.button-primary:hover {
+  background: var(--cobalt-dark);
+}
+
+.button-outline {
+  border-color: var(--cobalt);
+}
+
+.button-outline:hover {
+  background: var(--tint);
+}
+
+.button-light {
+  background: var(--white);
+  color: var(--cobalt-dark);
+}
+
+.button-light:hover {
+  background: var(--tint);
+}
+
+.placeholder-text {
+  padding-left: 14px;
+  border-left: 3px dashed var(--turquoise);
+  color: var(--muted);
+}
+
+/* Hidden until focused with the Tab key */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 20px;
+  z-index: 20;
+  padding: 10px 16px;
+  background: var(--white);
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* ==========================================
+   4. NAVIGATION
+   ========================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--glaze);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+
+/* script.js adds this class after scrolling */
+.site-header.scrolled {
+  border-color: var(--line);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-height);
+}
+
+.logo {
+  color: var(--ink);
+  font: 700 1.25rem var(--heading-font);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+}
+
+.nav-links a {
+  padding-block: 6px;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--cobalt);
+  border-color: var(--turquoise);
+}
+
+.menu-button {
+  display: none;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.menu-button span {
+  display: block;
+  height: 2px;
+  margin-block: 5px;
+  background: var(--ink);
+  transition: transform 0.25s, opacity 0.25s;
+}
+
+/* ==========================================
+   5. HERO
+   ========================================== */
+.hero {
+  padding-block: clamp(48px, 8vw, 104px);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  align-items: center;
+  gap: clamp(40px, 6vw, 80px);
+}
+
+.hero-intro {
+  max-width: 34em;
+  margin-block: 24px 32px;
+  color: var(--muted);
+  font-size: 1.2rem;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.hero-photo {
+  display: block;
+  justify-self: end;
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 20px;
+  box-shadow: 0 18px 40px rgba(16, 27, 59, 0.18);
+  animation: show-photo 0.7s ease-out;
+}
+
+@keyframes show-photo {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+/* ==========================================
+   6. ABOUT AND EDUCATION
+   ========================================== */
+.about-text {
+  display: grid;
+  gap: 18px;
+  max-width: 62ch;
+}
+
+.education-card {
+  display: grid;
+  gap: 10px;
+  padding: 32px;
+  border-radius: 10px;
+  background: var(--white);
+}
+
+/* ==========================================
+   7. SKILLS
+   ========================================== */
+.skills-grid,
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.skill-group {
+  padding-top: 22px;
+  border-top: 3px solid var(--cobalt);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.tags li {
+  padding: 5px 12px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: var(--tint);
+  font-size: 0.95rem;
+}
+
+.tags .tag-placeholder {
+  border: 1px dashed var(--muted);
+  background: none;
+  color: var(--muted);
+}
+
+/* ==========================================
+   8. PROJECTS
+   ========================================== */
+.project-card {
+  padding: 28px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: var(--white);
+}
+
+.project-card p {
+  margin-top: 10px;
+  color: var(--muted);
+}
+
+/* The dashed border shows that a card is not a real project yet */
+.project-placeholder {
+  border: 2px dashed #8fa3c4;
+  background: none;
+}
+
+.badge {
+  display: inline-block;
+  margin-bottom: 40px;
+  padding: 3px 10px;
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--white);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* ==========================================
+   9. CONTACT AND FOOTER
+   ========================================== */
+.section-dark {
+  background: var(--cobalt-dark);
+  color: var(--white);
+}
+
+.section-dark a {
+  color: var(--white);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(40px, 7vw, 88px);
+}
+
+.contact-grid h2 {
+  margin-bottom: 14px;
+}
+
+.contact-list {
+  display: grid;
+  gap: 18px;
+  margin-top: 32px;
+}
+
+.contact-list strong {
+  display: block;
+}
+
+.contact-list a {
+  overflow-wrap: anywhere;
+}
+
+.contact-form label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  margin-bottom: 20px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+}
+
+.contact-form textarea {
+  resize: vertical;
+}
+
+.form-note {
+  margin-top: 14px;
+  font-size: 0.95rem;
+}
+
+.footer {
+  padding-block: 26px;
+}
+
+.footer-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* ==========================================
+   10. SCROLL ANIMATION
+   The "js" class is added by script.js, so content
+   stays visible if JavaScript does not load.
+   ========================================== */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.js .reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ==========================================
+   11. TABLETS AND PHONES
+   ========================================== */
+@media (max-width: 800px) {
+  .hero-grid,
+  .split,
+  .skills-grid,
+  .projects-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .split {
+    gap: 24px;
+  }
+
+  .hero-photo {
+  justify-self: center;
+  max-width: 320px;
+}
+
+  .badge {
+    margin-bottom: 20px;
+  }
+
+  /* Mobile menu */
+  .menu-button {
+    display: block;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 20px 20px;
+    border-bottom: 1px solid var(--line);
+    background: var(--glaze);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
+  }
+
+  .nav-links.open {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .nav-links a {
+    display: block;
+    padding-block: 13px;
+    font-size: 1.1rem;
+  }
+
+  /* Turn the three lines into an X when the menu is open */
+  .menu-button[aria-expanded="true"] span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .menu-button[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-button[aria-expanded="true"] span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+}
+
+/* ==========================================
+   12. REDUCED MOTION
+   Respects visitors who turn off animations
+   ========================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
